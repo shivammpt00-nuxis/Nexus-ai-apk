@@ -91,7 +91,7 @@ public class NexusVoiceService extends Service {
                                     .startTone(ToneGenerator.TONE_PROP_ACK, 180);
                             } catch (Exception ignored) {}
 
-                            String query = spoken.replaceAll("(?i)(hello|hey|ok)\s*nexus[,:]?\s*", "").trim();
+                            String query = spoken.replaceAll("(?i)(hello|hey|ok)\\s*nexus[,:]?\\s*", "").trim();
                             Intent wake = new Intent(NexusVoiceService.this, MainActivity.class);
                             wake.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                             if (!query.isEmpty()) wake.putExtra("wake_query", query);
